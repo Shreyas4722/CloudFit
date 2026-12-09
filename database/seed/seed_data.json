@@ -1,0 +1,153 @@
+{
+  "providers": [
+    {
+      "id": "aws",
+      "name": "AWS",
+      "pricing": {
+        "cpu": 3200,
+        "db": 4500,
+        "gb": 9.5,
+        "st": 1.9,
+        "lb": 1500
+      },
+      "scores": {
+        "perf": 9,
+        "scal": 9.5,
+        "sec": 9,
+        "av": 9
+      },
+      "sla": {
+        "99.9": 1,
+        "99.95": 1,
+        "99.99": 1
+      },
+      "services": {
+        "Compute": "Amazon EC2 + Auto Scaling",
+        "Database": "Amazon RDS (Multi-AZ)",
+        "Storage": "Amazon S3",
+        "Load balancer": "Elastic Load Balancer",
+        "Container": "Amazon ECS / Fargate",
+        "CDN": "CloudFront"
+      }
+    },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "pricing": {
+        "cpu": 3300,
+        "db": 4700,
+        "gb": 10.0,
+        "st": 1.8,
+        "lb": 1400
+      },
+      "scores": {
+        "perf": 8,
+        "scal": 8.5,
+        "sec": 9.5,
+        "av": 9
+      },
+      "sla": {
+        "99.9": 1,
+        "99.95": 1,
+        "99.99": 1
+      },
+      "services": {
+        "Compute": "Azure Virtual Machines + VMSS",
+        "Database": "Azure SQL Database",
+        "Storage": "Azure Blob Storage",
+        "Load balancer": "Azure Load Balancer / App Gateway",
+        "Container": "Azure Container Apps",
+        "CDN": "Azure Front Door"
+      }
+    },
+    {
+      "id": "gcp",
+      "name": "Google Cloud",
+      "pricing": {
+        "cpu": 2900,
+        "db": 4300,
+        "gb": 9.0,
+        "st": 1.7,
+        "lb": 1300
+      },
+      "scores": {
+        "perf": 8.5,
+        "scal": 9,
+        "sec": 8.5,
+        "av": 8.5
+      },
+      "sla": {
+        "99.9": 1,
+        "99.95": 1,
+        "99.99": 1
+      },
+      "services": {
+        "Compute": "Google Compute Engine + MIG",
+        "Database": "Cloud SQL (HA)",
+        "Storage": "Google Cloud Storage",
+        "Load balancer": "Cloud Load Balancing",
+        "Container": "Cloud Run / GKE",
+        "CDN": "Cloud CDN"
+      }
+    }
+  ],
+  "templates": [
+    {
+      "id": "ecom-fashion-store",
+      "name": "E-Commerce Fashion Store",
+      "description": "High traffic spikes during seasonal flash sales with large catalog database.",
+      "application_type": "ecom",
+      "users_per_day": 10000,
+      "peak_multiplier": 5,
+      "database_gb": 500,
+      "budget_inr": 20000,
+      "availability": "99.9",
+      "security_level": 1,
+      "weights": {
+        "cost": 5,
+        "perf": 3,
+        "scal": 4,
+        "sec": 3,
+        "av": 3
+      }
+    },
+    {
+      "id": "enterprise-erp",
+      "name": "Enterprise ERP & Internal Tools",
+      "description": "Strict compliance, Active Directory integration, steady corporate access.",
+      "application_type": "erp",
+      "users_per_day": 5000,
+      "peak_multiplier": 2,
+      "database_gb": 1200,
+      "budget_inr": 45000,
+      "availability": "99.95",
+      "security_level": 2,
+      "weights": {
+        "cost": 3,
+        "perf": 4,
+        "scal": 3,
+        "sec": 5,
+        "av": 4
+      }
+    },
+    {
+      "id": "analytics-ml-platform",
+      "name": "AI/ML & Big Data Analytics",
+      "description": "High throughput data processing, GPU compute burst, massive storage lake.",
+      "application_type": "ml",
+      "users_per_day": 50000,
+      "peak_multiplier": 4,
+      "database_gb": 3500,
+      "budget_inr": 85000,
+      "availability": "99.99",
+      "security_level": 2,
+      "weights": {
+        "cost": 2,
+        "perf": 5,
+        "scal": 5,
+        "sec": 4,
+        "av": 4
+      }
+    }
+  ]
+}
